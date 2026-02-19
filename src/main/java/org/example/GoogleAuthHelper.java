@@ -32,6 +32,10 @@ public class GoogleAuthHelper {
     /**
      * Global instance of the JSON factory.
      */
+
+    private static Gmail service;
+
+
     private static final JsonFactory JSON_FACTORY = GsonFactory.getDefaultInstance();
     /**
      * Directory to store authorization tokens for this application.
@@ -42,7 +46,7 @@ public class GoogleAuthHelper {
      * Global instance of the scopes required by this quickstart.
      * If modifying these scopes, delete your previously saved tokens/ folder.
      */
-    List<String> scopes = Arrays.asList(
+    static List<String> SCOPES = Arrays.asList(
             GmailScopes.GMAIL_MODIFY,  // Read, label, trash
             GmailScopes.GMAIL_SEND     // Send emails
     );
@@ -77,24 +81,16 @@ public class GoogleAuthHelper {
         return credential;
     }
 
-    public static void main(String... args) throws IOException, GeneralSecurityException {
+    public static void prepareGmailService(String... args) throws IOException, GeneralSecurityException {
         // Build a new authorized API client service.
         final NetHttpTransport HTTP_TRANSPORT = GoogleNetHttpTransport.newTrustedTransport();
-        Gmail service = new Gmail.Builder(HTTP_TRANSPORT, JSON_FACTORY, getCredentials(HTTP_TRANSPORT))
+         service = new Gmail.Builder(HTTP_TRANSPORT, JSON_FACTORY, getCredentials(HTTP_TRANSPORT))
                 .setApplicationName(APPLICATION_NAME)
                 .build();
 
-        // Print the labels in the user's account.
-        String user = "me";
-        ListLabelsResponse listResponse = service.users().labels().list(user).execute();
-        List<Label> labels = listResponse.getLabels();
-        if (labels.isEmpty()) {
-            System.out.println("No labels found.");
-        } else {
-            System.out.println("Labels:");
-            for (Label label : labels) {
-                System.out.printf("- %s\n", label.getName());
-            }
-        }
+    }
+
+    public static Gmail getService() {
+        return service;
     }
 }
