@@ -9,13 +9,9 @@ public class Main {
     public static void main(String[] args) {
         try {
             GoogleAuthHelper.prepareGmailService();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        } catch (GeneralSecurityException e) {
+            HelpDeskBot.runMenu(GoogleAuthHelper.getService());
+        } catch (IOException | GeneralSecurityException e) {
             throw new RuntimeException(e);
         }
-
-        HelpDeskBot.listUnreadTickets();
-
     }
 }

@@ -35,6 +35,9 @@ bin/
 /nbdist/
 /.nb-gradle/
 
+tokens/
+src/main/resources/clientSecret.json
+
 ### VS Code ###
 .vscode/
 
